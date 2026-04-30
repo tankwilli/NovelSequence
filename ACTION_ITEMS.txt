@@ -1,0 +1,184 @@
+================================================================================
+NOVA SEQUENCE - CRITICAL ACTION ITEMS
+================================================================================
+
+Date: 2026-04-04
+Status: CRITICAL BUGS FOUND - FIXES REQUIRED BEFORE DEPLOYMENT
+
+================================================================================
+CRITICAL BUGS FOUND BY DEEP ANALYSIS
+================================================================================
+
+Agent 3 (Deep Analyzer) discovered 4 CRITICAL bugs:
+
+1. Hydration Completer Never Resets (lib/app.dart)
+   - Prevents app state reload after first hydration
+   - Fix: Add _hydrationCompleter = null; after completion
+   - Time: 30 min
+
+2. Division by Zero in ROI (lib/screens/dashboard_screen.dart)
+   - App crashes when displaying ROI statistics
+   - Fix: Add guard if (startingBankroll > 0)
+   - Time: 30 min
+
+3. Division by Zero in Probability (lib/domain/trackers/bayesian_tracker.dart)
+   - App crashes in probability calculations
+   - Fix: Add guard if (alpha + beta > 0)
+   - Time: 30 min
+
+4. Unsafe Type Casts in Persistence (lib/engine/nova_engine_persistence.dart)
+   - Corrupted data crashes app on load
+   - User loses all session data
+   - Fix: Add null checks on all JSON casts
+   - Time: 1.5 hours
+
+TOTAL CRITICAL FIX TIME: 3-4 hours
+
+Plus: Missing isEmpty guard on reduce() (lib/screens/dashboard_screen.dart)
+      Time: 30 min
+
+================================================================================
+IMMEDIATE ACTION REQUIRED
+================================================================================
+
+BEFORE DEPLOYMENT, YOU MUST:
+
+Phase 0 - Critical Fixes (3-4 hours):
+[ ] 1. Fix hydration Completer reset
+[ ] 2. Add division by zero guards (2 locations)
+[ ] 3. Fix unsafe type casts in persistence
+[ ] 4. Add isEmpty guards on reduce()
+[ ] 5. Test all fixes thoroughly
+
+Phase 0 Timeline:
+- Hours 1-2: Fix hydration & division by zero
+- Hours 2-3: Fix type casts & isEmpty guards
+- Hour 3-4: Run test suite & verify
+
+THEN: Deploy with confidence ✅
+
+================================================================================
+DO NOT DEPLOY CURRENT CODE
+================================================================================
+
+Why:
+- Division by zero will CRASH the app
+- Unsafe casts will CORRUPT data
+- Hydration race condition will PREVENT state reload
+- Users WILL lose session data
+
+Risk without fixes: CRITICAL ⚠️
+Risk with fixes: LOW ✅
+
+================================================================================
+PHASE 0 FIX DETAILS
+================================================================================
+
+FIX #1: Hydration Completer Reset
+File: lib/app.dart
+Lines: 75-102
+Location: After _hydrationCompleter!.complete();
+Change: Add _hydrationCompleter = null;
+
+FIX #2: ROI Division by Zero
+File: lib/screens/dashboard_screen.dart
+Line: 43
+Current: roi: engine.session.profit / engine.session.startingBankroll,
+Change: Add if (engine.session.startingBankroll <= 0) return 0.0;
+
+FIX #3: Probability Division by Zero
+File: lib/domain/trackers/bayesian_tracker.dart
+Line: 41
+Current: double get probability => alpha / (alpha + beta);
+Change: if (alpha + beta <= 0) return 0.5;
+
+FIX #4: Type Casts in Persistence
+File: lib/engine/nova_engine_persistence.dart
+Lines: 53-62
+Current: (json['config'] as Map)
+Change:
+  final config = json['config'] as Map<String, dynamic>?;
+  if (config == null) return null;
+
+FIX #5: isEmpty Guard on Reduce
+File: lib/screens/dashboard_screen.dart
+Line: 1152
+Current: final minV = points.reduce(math.min);
+Change:
+  if (points.isEmpty) return 0.0;
+  final minV = points.reduce(math.min);
+
+================================================================================
+REPORTS TO READ
+================================================================================
+
+MUST READ (Now):
+1. CRITICAL_ISSUES_FOUND.md       - Details of all 4 critical bugs
+2. UPDATED_DEPLOYMENT_DECISION.md - Revised deployment timeline
+
+THEN READ:
+3. 00_START_HERE.md               - Updated overview
+4. FINAL_IMPROVEMENT_ROADMAP.md   - After fixing, improvements to do
+
+================================================================================
+DECISION TREE
+================================================================================
+
+Question: Can we deploy now?
+Answer: NO - critical bugs must be fixed first
+
+Question: When can we deploy?
+Answer: After Phase 0 fixes (4-5 hours from now)
+
+Question: What happens if we deploy now?
+Answer: Users will experience crashes and data loss
+
+Question: How long are Phase 0 fixes?
+Answer: 3-4 hours development + 1 hour testing = 4-5 hours total
+
+Question: What happens after Phase 0 fixes?
+Answer: App is safe to deploy with confidence
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. READ: CRITICAL_ISSUES_FOUND.md (15 minutes)
+
+2. DECIDE: When can you start Phase 0 fixes?
+   - If now: Ready by end of day
+   - If tomorrow: Ready by mid-morning
+
+3. APPLY: Phase 0 fixes (3-4 hours)
+   - Fix 1-5 listed above
+   - Run test suite
+   - Verify no regressions
+
+4. DEPLOY: After Phase 0 fixes
+
+5. SCHEDULE: Phase 1 improvements for next sprint (5-6 hours)
+
+================================================================================
+RESOURCES
+================================================================================
+
+All reports in: /c/Projects/NovelSequenceApp/
+
+Quick Links:
+- 00_START_HERE.md                    (Updated overview)
+- CRITICAL_ISSUES_FOUND.md            (Bug details)
+- UPDATED_DEPLOYMENT_DECISION.md      (Revised timeline)
+- ACTION_ITEMS.txt                    (This file)
+
+================================================================================
+FINAL VERDICT
+================================================================================
+
+Current Status:  CRITICAL BUGS FOUND ⚠️
+Required Action: Phase 0 fixes (3-4 hours)
+Deployment Ready: After Phase 0 completion ✅
+Estimated Ready Time: 4-5 hours from now
+
+DO NOT DEPLOY CURRENT CODE - APPLY FIXES FIRST
+
+================================================================================

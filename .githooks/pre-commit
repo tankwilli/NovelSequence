@@ -1,0 +1,26 @@
+#!/bin/sh
+# Pre-commit hook: format, analyze and quick checks
+echo "[pre-commit] Running format and static analysis checks..."
+
+# Enforce formatting
+if command -v dart >/dev/null 2>&1; then
+  dart format --set-exit-if-changed . || {
+    echo "Code is not formatted. Run: dart format ."
+    exit 1
+  }
+else
+  echo "dart not found in PATH, skipping format check"
+fi
+
+# Static analysis
+if command -v flutter >/dev/null 2>&1; then
+  flutter analyze || {
+    echo "flutter analyze failed. Fix issues before committing."
+    exit 1
+  }
+else
+  echo "flutter not found in PATH, skipping analyze"
+fi
+
+echo "[pre-commit] Checks passed."
+exit 0

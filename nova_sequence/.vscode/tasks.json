@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "round1-tests",
+			"type": "shell",
+			"command": "C:\\Projects\\NovelSequenceApp\\flutter-sdk2\\flutter\\bin\\flutter.bat",
+			"args": [
+				"test",
+				"--no-pub"
+			],
+			"isBackground": false
+		}
+	]
+}

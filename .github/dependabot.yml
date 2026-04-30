@@ -1,0 +1,8 @@
+version: 2
+updates:
+  - package-ecosystem: "pub"
+    directory: "/nova_sequence"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    # Optionally: ignore pre-releases or specific packages
